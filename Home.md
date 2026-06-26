@@ -1,8 +1,8 @@
 # Éditeur LHEO / EDOF — Documentation
 
-**Version 2.4.0** · Compatible EDOF 2026 · Format LHEO 2.3
+**Version 2.4.45** · Compatible EDOF 2026 · Format LHEO V14
 
-> Outil standalone HTML pour créer et gérer des fiches de formation au format XML LHEO 2.3 compatibles avec Mon Compte Formation (EDOF V14).
+> Outil standalone HTML pour créer et gérer des fiches de formation au format XML LHEO compatibles avec Mon Compte Formation (EDOF V14).
 
 🔗 [Application en ligne](https://ericfalcon.github.io/editeur-LHEO/editeur-lheo-edof.html) · [Code source](https://github.com/ericfalcon/editeur-LHEO)
 
@@ -29,6 +29,15 @@
 | Accompagnement VAE | CPF200 | Oui |
 | Bilan de compétences | CPF202 | Non |
 | Permis de conduire | CPF206+ | Non |
+
+---
+
+## Historique des versions
+
+| Version | Commit | Changements principaux |
+|---------|--------|------------------------|
+| 2.4.45 | `11688d33` | PDF : marges 10mm, logo non coupé, page vide supprimée (fiche et catalogue), résultats attendus VAE avec liste RNCP par ligne, suppression balise `frais-jury` non conforme spec V14 |
+| 2.4.0 | — | Version initiale documentée |
 
 ---
 

@@ -36,7 +36,14 @@ Vous pouvez ensuite :
 
 ---
 
-## Recherche de certifications RNCP
+## Certifications RNCP visées
+
+Les codes RNCP ne sont **pas saisis dans la section "Certification et codes"** de la fiche.  
+Ils sont renseignés dans la section **Résultats attendus**, via la liste de certifications RNCP de l'accompagnement.
+
+**Ce champ n'apparaît pas dans le PDF dans la section "Certification et codes" — il est uniquement visible dans les Résultats attendus.**
+
+### Recherche de certifications RNCP
 
 La liste des certifications éligibles s'affiche automatiquement à l'ouverture et au changement de Formacode.
 
@@ -47,7 +54,7 @@ La liste des certifications éligibles s'affiche automatiquement à l'ouverture 
 
 **Source :** API France Compétences via [Koumoul open data](https://opendata.koumoul.com)
 
-Cliquer sur une certification pour l'ajouter à la liste "Certifications RNCP visées" — sans fermer la liste (sélection multiple).
+Cliquer sur une certification pour l'ajouter à la liste — sélection multiple possible.
 
 ---
 
@@ -57,9 +64,19 @@ Trois options dans le champ "Prix inclut les frais d'examen / frais de jury" :
 
 | Option | Signification | XML |
 |--------|---------------|-----|
-| **Oui** | L'OF paye les frais au certificateur → saisir le montant TTC | `frais-certif-inclus = 1` |
-| **Non** | Frais à charge du candidat, payés directement | `frais-certif-inclus = 0` |
-| **Aucuns frais attendus** | Le certificateur ne demande pas de frais | `frais-certif-inclus = 0` |
+| **Oui** | L'OF paye les frais au certificateur → saisir le montant TTC | `frais-certif-inclus-frais-anpec = 1` |
+| **Non** | Frais à charge du candidat, payés directement | `frais-certif-inclus-frais-anpec = 0` |
+| **Aucuns frais attendus** | Le certificateur ne demande pas de frais | `frais-certif-inclus-frais-anpec = 0` |
+
+> **Important :** Le montant des frais de jury n'est **pas transmis dans le XML** (non prévu dans la spec EDOF V14). Il est utilisé uniquement dans le calculateur de prix interne et apparaît dans la section **Résultats attendus** du PDF sous la forme "Les frais de jury sont inclus dans le prix du parcours."
+
+### Autres frais VAE (calculateur interne uniquement)
+
+Ces champs servent au calcul du prix total affiché dans l'éditeur — ils ne génèrent pas de balise XML :
+
+- **Frais de recevabilité** — frais d'instruction du dossier de faisabilité
+- **Frais post-jury** — entretien post-jury le cas échéant
+- **Formation obligatoire** — actes formatifs complémentaires obligatoires
 
 ---
 
@@ -74,7 +91,17 @@ Montant TTC = Montant HT × (1 + TVA%)
 
 ---
 
-## Résultats attendus
+## Résultats attendus (PDF et XML)
 
-Générés automatiquement selon les certifications RNCP sélectionnées.  
-Le texte mentionne les certifications visées et les modalités de passage devant le jury.
+Générés automatiquement depuis la liste des certifications RNCP sélectionnées.
+
+**Format dans le PDF et le XML :**
+```
+Passage devant un jury pour les certifications :
+- RNCP38565 - Accompagnant éducatif petite enfance
+- RNCP39643 - Moniteur éducateur
+...
+Les frais de jury sont inclus dans le prix du parcours.
+```
+
+Chaque certification est affichée sur une ligne distincte.

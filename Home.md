@@ -1,6 +1,6 @@
 # Éditeur LHEO / EDOF — Documentation
 
-**Version 2.4.45** · Compatible EDOF 2026 · Format LHEO V14
+**Version 2.5.0** · Compatible EDOF 2026 · Format LHEO V14
 
 > Outil standalone HTML pour créer et gérer des fiches de formation au format XML LHEO compatibles avec Mon Compte Formation (EDOF V14).
 
@@ -12,7 +12,7 @@
 
 | Page | Description |
 |------|-------------|
-| [[Guide de démarrage rapide]] | Installation, déblocage Windows, premier lancement |
+| [[Guide de démarrage rapide]] | Utilisation en ligne, aucune installation requise |
 | [[Types d'offres]] | Formation certifiante, VAE, bilan, permis |
 | [[VAE - Validation des Acquis de l'Expérience]] | Formacode, NSF, recherche RNCP, frais jury |
 | [[Bilan de compétences]] | Règles légales, 3 phases, durée max 24h |
@@ -36,6 +36,7 @@
 
 | Version | Commit | Changements principaux |
 |---------|--------|------------------------|
+| 2.5.0 | `30224ad3` | **Suppression de la dépendance à Python** : remplacée par un relais Cloudflare Worker permanent (recherche RNCP, blocs de compétences, recherche VAE). Retrait de `lancer-editeur.py`/`.bat`. Correction de bugs critiques d'export XML (`domaine-formation`, `certifiante`, `individuelle-collective`, `nb-places-*`, `url-session` — balises absentes du XSD V14, faisaient échouer l'import), de référentiels erronés (`parcours-de-formation`, `modalites-enseignement` inversé, GFE, périmètre de recrutement), et d'un bug d'échappement cassant le clic sur un résultat VAE dont le titre contient une apostrophe |
 | 2.4.45 | `11688d33` | PDF : marges 10mm, logo non coupé, page vide supprimée (fiche et catalogue), résultats attendus VAE avec liste RNCP par ligne, suppression balise `frais-jury` non conforme spec V14 |
 | 2.4.0 | — | Version initiale documentée |
 

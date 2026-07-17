@@ -1,20 +1,20 @@
 # FAQ et dépannage
 
-## Installation
+## Recherche RNCP / VAE
 
-### Le `.bat` ne s'ouvre pas ou se ferme immédiatement
+### La recherche de certifications VAE ne fonctionne pas ou est très lente
 
-**Cause :** Le fichier est bloqué par Windows (téléchargé depuis Internet).
+**Cause 1 (la plus fréquente) :** Aucun Formacode sémantique sélectionné avant de lancer une recherche par mot-clé.  
+**Solution :** Choisir un domaine dans "Catégorisation offre VAE" avant de chercher. Sans domaine, la recherche porte sur l'ensemble des ~17 000 certifications RNCP actives et peut échouer (erreur 504/520) — un avertissement orange s'affiche dans ce cas.
 
-**Solution :** Clic droit → Propriétés → cocher **"Débloquer"** → OK.  
-Faire de même pour `lancer-editeur.py` et `editeur-lheo-edof.html`.
+**Cause 2 :** Panne temporaire du service de relais (Cloudflare Worker) ou de l'API Koumoul/France Compétences elle-même.  
+**Solution :** Réessayer après quelques minutes. Si le problème persiste, vérifier que le message d'erreur affiché mentionne bien la source (Worker, ou "Koumoul indisponible").
 
-### "Python n'est pas reconnu comme commande interne"
+### La liste de certifications affiche "0 résultats"
 
-**Cause :** Python n'est pas installé ou pas dans le PATH.
+**Cause :** Aucune certification active avec jury VAE pour ce NSF dans France Compétences.
 
-**Solution :** Télécharger Python depuis [python.org](https://www.python.org/downloads/).  
-Lors de l'installation, cocher **"Add Python to PATH"**.
+**Solution :** Essayer un Formacode sémantique voisin, ou utiliser le champ de recherche par mot-clé.
 
 ---
 
@@ -32,23 +32,6 @@ Lors de l'installation, cocher **"Add Python to PATH"**.
 
 **Solution :** Attendre la mise à jour du référentiel ou contacter votre certificateur Qualiopi.
 
----
-
-## Recherche RNCP
-
-### La recherche de certifications VAE ne fonctionne pas
-
-**Cause 1 :** Le serveur proxy local n'est pas démarré.  
-**Solution :** Lancer `lancer-editeur.bat` et utiliser `http://localhost:8765`.
-
-**Cause 2 :** Aucun Formacode sémantique sélectionné.  
-**Solution :** Choisir un domaine dans "Catégorisation offre VAE".
-
-### La liste de certifications affiche "0 résultats"
-
-**Cause :** Aucune certification active avec jury VAE pour ce NSF dans France Compétences.
-
-**Solution :** Essayer un Formacode sémantique voisin, ou utiliser le champ de recherche par mot-clé.
 
 ---
 

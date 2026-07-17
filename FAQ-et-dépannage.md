@@ -18,6 +18,16 @@
 
 ---
 
+## Habilitations à former (CSV EDOF)
+
+### Où trouver le fichier CSV des habilitations sur EDOF ?
+
+Sur EDOF : **Tableau de bord → Votre organisme de formation → Habilitations à former → bouton "Exporter les certifications"**
+
+Importez ensuite ce fichier via le bouton "🎓 Importer habilitations EDOF (.csv)" dans la barre latérale de l'éditeur — cela permet de vérifier automatiquement que les codes RNCP/RS saisis correspondent bien à une habilitation active.
+
+---
+
 ## Vérification SIRET
 
 ### Le SIRET n'est pas reconnu / pas de NDA associé

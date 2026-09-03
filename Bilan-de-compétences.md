@@ -10,8 +10,8 @@
 |-------|--------|
 | Code CPF | CPF202 (fixe) |
 | Certifiante | Non |
-| Objectif général | 9 — Mobilisation, aide au projet professionnel |
-| Parcours formation | 6 — Bilan de compétences |
+| Objectif général | 9 — (Re)mobilisation, aide à l'élaboration de projet professionnel |
+| Parcours formation | 2 — Individualisé (référentiel officiel PF7N, fixe pour un bilan) |
 
 ---
 

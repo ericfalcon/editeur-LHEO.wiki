@@ -22,7 +22,7 @@ Il est sélectionné dans la liste des **65 champs officiels** Centre Inffo V14.
 - `430` — Médecine → NSF 331
 - `445` — Ingénierie formation → NSF 333
 
-> Un seul Formacode par offre VAE — EDOF refuse deux offres VAE avec le même champ sémantique pour le même SIRET (erreur 30077).
+> Un seul Formacode par offre VAE — EDOF refuse deux offres VAE avec le même champ sémantique pour le même SIRET (erreur 30077). **Exemples réels en production (INFREP 63)** : `154` (sport, plusieurs BPJEPS/CQP), `440` (action sociale, CAFERUIS...), `434` (santé, CQP Assistant Médical + Secrétaire médico-administratif regroupés dans une seule fiche).
 
 ---
 
@@ -68,15 +68,30 @@ Trois options dans le champ "Prix inclut les frais d'examen / frais de jury" :
 | **Non** | Frais à charge du candidat, payés directement | `frais-certif-inclus-frais-anpec = 0` |
 | **Aucuns frais attendus** | Le certificateur ne demande pas de frais | `frais-certif-inclus-frais-anpec = 0` |
 
-> **Important :** Le montant des frais de jury n'est **pas transmis dans le XML** (non prévu dans la spec EDOF V14). Il est utilisé uniquement dans le calculateur de prix interne et apparaît dans la section **Résultats attendus** du PDF sous la forme "Les frais de jury sont inclus dans le prix du parcours."
+> **Mise à jour V15 :** contrairement à ce qui était vrai jusqu'à V13, un montant de frais **non inclus** dans le prix peut désormais être transmis dans le XML via le champ **"Montant des frais additionnels non pris en charge"** (`extra info="frais-anpec"`), avec son détail texte associé (`detail-frais-anpec`). Utile en particulier quand le certificateur ne publie pas de tarif fixe de jury — vous pouvez alors indiquer un texte explicatif plutôt qu'un montant non confirmé.
+>
+> Si les frais sont **inclus** dans le prix affiché (option "Oui"), leur montant précis n'est toujours pas transmis séparément — seule la mention "Les frais de jury sont inclus dans le prix du parcours" apparaît dans les résultats attendus.
 
 ### Autres frais VAE (calculateur interne uniquement)
 
-Ces champs servent au calcul du prix total affiché dans l'éditeur — ils ne génèrent pas de balise XML :
+Ces champs servent au calcul du prix total affiché dans l'éditeur — ils ne génèrent pas de balise XML propre (ils sont intégrés au total `frais-ht`/`frais-ttc`) :
 
 - **Frais de recevabilité** — frais d'instruction du dossier de faisabilité
 - **Frais post-jury** — entretien post-jury le cas échéant
 - **Formation obligatoire** — actes formatifs complémentaires obligatoires
+
+---
+
+## Prérequis (obligatoire pour toute offre, VAE incluse)
+
+Le champ **"Conditions spécifiques et prérequis ?"** est un choix libre Oui/Non (le CDC exige uniquement qu'une valeur soit renseignée — 0 "Non" est une réponse valide). Pour une VAE à distance, la pratique courante est de répondre "Oui" avec un texte du type :
+
+```
+Accès à un ordinateur.
+Possibilité d'utiliser un outil de visio-conférence
+```
+
+Si vous répondez "Oui", le détail devient obligatoire (le bouton Valider bloque sinon l'export).
 
 ---
 

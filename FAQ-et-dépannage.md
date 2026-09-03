@@ -53,6 +53,14 @@ Importez ensuite ce fichier via le bouton "🎓 Importer habilitations EDOF (.cs
 
 **Solution :** Chaque SIRET ne peut avoir qu'une seule offre VAE par champ sémantique (un seul Formacode à 3 chiffres).
 
+### L'import dans EDOF retourne une erreur 30013 (adresse)
+
+**Cause :** La "ligne 4" que reconstitue EDOF (numéro de voie + type de voie + libellé) n'est pas cohérente ou complète.
+
+**Solution :** Depuis la v2.7.3, l'éditeur analyse automatiquement l'adresse saisie pour reconstituer ces trois champs, avec repli automatique sur une ligne 5 si l'adresse ne peut pas être décomposée avec confiance (adresse sans numéro en tête, type de voie non reconnu...). Réexportez avec la dernière version de l'outil.
+
+> ✅ Ce correctif a été confirmé par un import réel réussi sur EDOF (statut OK sur formation/action/session).
+
 ### L'import dans EDOF retourne une erreur d'encodage
 
 **Cause :** Le fichier n'est pas en ISO-8859-1 (si modifié manuellement avec un éditeur tiers).

@@ -1,5 +1,7 @@
 # Guide de démarrage rapide
 
+> 💡 Un mode d'emploi complet et illustré est aussi directement accessible depuis l'éditeur (bouton "📖 Mode d'emploi") — voir [guide.html](https://ericfalcon.github.io/editeur-LHEO/guide.html). Cette page wiki reste la référence technique détaillée.
+
 ## Utilisation — aucune installation requise
 
 Ouvrir directement : https://ericfalcon.github.io/editeur-LHEO/editeur-lheo-edof.html

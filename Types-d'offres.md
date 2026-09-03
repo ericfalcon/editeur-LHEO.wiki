@@ -33,15 +33,22 @@ Voir [[Bilan de compétences]]
 
 ## Permis de conduire
 
-Codes CPF selon la catégorie :
+Codes CPF selon la catégorie (13 catégories officielles) :
 
 | Code CPF | Catégorie |
 |----------|-----------|
-| CPF206 | Permis B (voiture) |
 | CPF219 | Permis A1 (moto légère) |
 | CPF220 | Permis A2 (moto intermédiaire) |
+| CPF206 | Permis B (voiture, inclut B78 boîte auto) |
+| CPF221 | Permis B1 (quadricycle lourd) |
+| CPF222 | Permis BE (voiture + remorque) |
 | CPF210 | Permis C (poids lourd) |
-| CPF211 | Permis C1 |
+| CPF211 | Permis C1 (poids lourd léger) |
+| CPF212 | Permis C1E (C1 + remorque) |
+| CPF213 | Permis CE (C + remorque) |
 | CPF214 | Permis D (bus) |
-| CPF213 | Permis CE |
-| CPF222 | Permis BE |
+| CPF215 | Permis D1 (minibus) |
+| CPF216 | Permis D1E (D1 + remorque) |
+| CPF217 | Permis DE (D + remorque) |
+
+> Le numéro d'agrément préfectoral de l'auto-école doit être mentionné dans le champ Objectif pédagogique.
